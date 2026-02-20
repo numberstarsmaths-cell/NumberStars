@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8-Bit Multiplication Challenge</title>
+<style>
+    body {
+        background: #1a1a1a;
+        color: #fff;
+        font-family: 'Press Start 2P', cursive;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+    }
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+    .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+    }
+
+    h1 {
+        color: #00ff00;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px #ff00ff;
+    }
+
+    #question {
+        font-size: 20px;
+        margin: 20px 0;
+    }
+
+    input[type="number"] {
+        font-family: 'Press Start 2P', cursive;
+        font-size: 16px;
+        padding: 5px;
+        width: 80px;
+        text-align: center;
+    }
+
+    button {
+        font-family: 'Press Start 2P', cursive;
+        font-size: 14px;
+        padding: 10px 20px;
+        margin: 10px;
+        background: #ff00ff;
+        color: #fff;
+        border: 2px solid #00ff00;
+        cursor: pointer;
+        text-transform: uppercase;
+    }
+
+    button:hover {
+        background: #00ff00;
+        color: #000;
+    }
+
+    #timer, #score {
+        font-size: 16px;
+        margin: 10px;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>8-Bit Multiplication Challenge</h1>
+    <div id="timer">Time: 30</div>
+    <div id="score">Score: 0</div>
+    <div id="question"></div>
+    <input type="number" id="answer" placeholder="Answer" autofocus>
+    <div>
+        <button id="submit">Submit</button>
+        <button id="restart">Restart</button>
+        <button id="quit">Quit</button>
+    </div>
+</div>
+
+<script>
+let time = 30;
+let score = 0;
+let currentAnswer;
+
+const timerEl = document.getElementById('timer');
+const scoreEl = document.getElementById('score');
+const questionEl = document.getElementById('question');
+const answerInput = document.getElementById('answer');
+
+function generateQuestion() {
+    const a = Math.floor(Math.random() * 12) + 1;
+    const b = Math.floor(Math.random() * 12) + 1;
+    currentAnswer = a * b;
+    questionEl.textContent = `What is ${a} × ${b}?`;
+    answerInput.value = '';
+    answerInput.focus();
+}
+
+function updateScore() {
+    scoreEl.textContent = `Score: ${score}`;
+}
+
+function countdown() {
+    const timer = setInterval(() => {
+        time--;
+        timerEl.textContent = `Time: ${time}`;
+        if (time <= 0) {
+            clearInterval(timer);
+            questionEl.textContent = `Time's up! Your final score is ${score}`;
+            answerInput.style.display = 'none';
+        }
+    }, 1000);
+}
+
+document.getElementById('submit').addEventListener('click', () => {
+    const answer = parseInt(answerInput.value);
+    if (answer === currentAnswer) score++;
+    updateScore();
+    generateQuestion();
+});
+
+answerInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') document.getElementById('submit').click();
+});
+
+document.getElementById('restart').addEventListener('click', () => {
+    time = 30;
+    score = 0;
+    answerInput.style.display = 'inline';
+    updateScore();
+    timerEl.textContent = `Time: ${time}`;
+    generateQuestion();
+    countdown();
+});
+
+document.getElementById('quit').addEventListener('click', () => {
+    window.location.href = 'index.html';
+});
+
+// Start game initially
+generateQuestion();
+countdown();
+</script>
+</body>
+</html>
